@@ -1,12 +1,12 @@
 name: Checklane compiler cache
-description: Install ccache and sccache and point your build at them, to use Checklane's cache.
+description: Install and configure ccache and sccache to use Checklane's cache.
 author: Checklane
 branding:
   icon: zap
   color: green
 inputs:
   tools:
-    description: "Which to set up: ccache (C and C++), sccache (Rust), or both, separated by commas or new lines."
+    description: "Tools to set up: ccache (C and C++), sccache (Rust), or both, separated by commas or newlines."
     required: false
     default: "ccache, sccache"
 runs:

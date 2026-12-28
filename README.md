@@ -1,8 +1,8 @@
 # setup-compiler-cache
 
-A GitHub Action that sets up [ccache](https://ccache.dev) and [sccache](https://github.com/mozilla/sccache) on [Checklane](https://checklane.sh) Linux runners, so compiled code is reused between jobs.
+Sets up [ccache](https://ccache.dev) and [sccache](https://github.com/mozilla/sccache) on [Checklane](https://checklane.sh) Linux runners to reuse compiled code across jobs.
 
-> **Coming soon:** the ccache and sccache caches are not available yet. Until then the action installs the tools and warns that results are only kept until the job ends.
+> **Preview:** Checklane's ccache and sccache caches work only for organizations in the preview, once switched on under Settings → Caching. Otherwise the action still installs the tools and warns that results only last until the job ends.
 
 ## Quick start
 
@@ -20,11 +20,11 @@ jobs:
 
 | Input | Default | What it does |
 | --- | --- | --- |
-| `tools` | `ccache, sccache` | Which to set up: `ccache`, `sccache` or both |
+| `tools` | `ccache, sccache` | Tools to set up: `ccache`, `sccache` or both, separated by commas or newlines |
 
 ## What each does
 
 - **ccache** (C and C++): installed with apt if the runner doesn't have it. `gcc`, `g++` and `cc` go through it, so your build commands stay as they are.
-- **sccache** (Rust): downloaded and checked, then set as Cargo's compiler wrapper. It also turns off Cargo's incremental builds, which sccache can't cache.
+- **sccache** (Rust): downloaded and verified, then set as Cargo's compiler wrapper. It also turns off Cargo's incremental builds, which sccache can't cache.
 
-The action sets no storage of its own. A Checklane runner with the cache switched on for your organization already tells each tool where to keep its results, and a remote cache you set yourself still wins.
+The action doesn't set up storage of its own. When the cache is on for a job, the runner tells each tool where to keep its results. A remote cache you set yourself still takes priority.

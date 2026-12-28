@@ -16,7 +16,7 @@ fail() {
 warn_if_off() {
     local tool=$1 variable=$2
     if [ -z "${!variable:-}" ]; then
-        echo "::warning::Checklane's $tool cache is not on for this job, so $tool only keeps results until the job ends."
+        echo "::warning::Checklane's cache for $tool is off, so results only last until this job ends."
     fi
 }
 

@@ -30,7 +30,8 @@ setup_ccache() {
     # the rest go through ccache with the build's commands unchanged.
     [ -d /usr/lib/ccache ] || fail "ccache has no compiler folder at /usr/lib/ccache"
     echo /usr/lib/ccache >>"$GITHUB_PATH"
-    warn_if_off ccache CCACHE_REMOTE_STORAGE
+    # Checklane names its cache in ccache's machine-wide config, and says so here.
+    [ -n "${CCACHE_REMOTE_STORAGE:-}" ] || warn_if_off ccache CHECKLANE_CCACHE
 }
 
 setup_sccache() {

@@ -1,0 +1,45 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: checklane-2vcpu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+      - name: C goes through ccache
+        run: |
+          echo 'int main(void) { return 0; }' > main.c
+          gcc -c main.c
+          rm main.o
+          gcc -c main.c
+          ccache --print-stats | grep -E '^direct_cache_hit[[:space:]]+1$'
+      - name: Rust goes through sccache
+        run: |
+          cargo new --lib sample
+          cargo build --manifest-path sample/Cargo.toml
+          sccache --show-stats | tee stats
+          grep -E '^Compile requests executed +[1-9]' stats
+  one-tool:
+    runs-on: checklane-2vcpu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          tools: |
+            sccache
+      - run: test -n "$RUSTC_WRAPPER" && sccache --version
+  unknown-tool:
+    runs-on: checklane-2vcpu
+    steps:
+      - uses: actions/checkout@v7
+      - id: setup
+        uses: ./
+        continue-on-error: true
+        with:
+          tools: distcc
+      - run: test "${{ steps.setup.outcome }}" = failure

@@ -24,8 +24,8 @@ jobs:
           ccache --print-stats | grep -E '^direct_cache_hit[[:space:]]+1$'
       - name: Rust goes through sccache
         run: |
-          cargo new --lib crate
-          cargo build --manifest-path crate/Cargo.toml
+          cargo new --lib sample
+          cargo build --manifest-path sample/Cargo.toml
           sccache --show-stats | tee stats
           grep -E '^Compile requests executed +[1-9]' stats
   one-tool:

@@ -7,11 +7,7 @@ permissions:
   contents: read
 jobs:
   setup:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
+    runs-on: checklane-2vcpu
     steps:
       - uses: actions/checkout@v7
       - uses: ./
@@ -29,7 +25,7 @@ jobs:
           sccache --show-stats | tee stats
           grep -E '^Compile requests executed +[1-9]' stats
   one-tool:
-    runs-on: ubuntu-24.04
+    runs-on: checklane-2vcpu
     steps:
       - uses: actions/checkout@v7
       - uses: ./
@@ -38,7 +34,7 @@ jobs:
             sccache
       - run: test -n "$RUSTC_WRAPPER" && sccache --version
   unknown-tool:
-    runs-on: ubuntu-24.04
+    runs-on: checklane-2vcpu
     steps:
       - uses: actions/checkout@v7
       - id: setup
